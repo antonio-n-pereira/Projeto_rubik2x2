@@ -1,4 +1,6 @@
 DIGITOS = ('1', '2', '3', '4', '5', '6')
+FACES = ('U', 'L', 'F', 'R', 'B', 'D')  # tuplo com as seis faces do cubo
+MOVIMENTOS_SENTIDO_INVERSO = ("U'", "L'", "F'", "R'", "B'", "D'") 
 N_DE_AUTOCOLANTES_POR_FACE = 4
 N_DE_AUTOCOLANTES = 24
 TABELA_MOVIMENTOS = ("U","U'","D","D'","L","L'","R","R'","F","F'","B","B'")
@@ -11,8 +13,8 @@ CICLOS_MOVIMENTOS = {  # este dicionário tem três tuplos que são as posiçõe
     'B': ((16, 17, 19, 18), (1, 4, 22, 15),  (0, 6, 23, 13)),
     'D': ((20, 21, 23, 22), (10, 14, 18, 6), (11, 15, 19, 7)),
 }
-from cor import *
-from movimento import *
+from cor import cria_cor, cores_iguais, cor_para_str, cor_para_int, eh_cor
+from movimento import obtem_mov_face, obtem_mov_sentido, str_para_movimento
 def cria_cubo():
     """
     Devolve um cubo resolvido.
