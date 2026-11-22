@@ -13,7 +13,7 @@ CICLOS_MOVIMENTOS = {  # este dicionário tem três tuplos que são as posiçõe
     'B': ((16, 17, 19, 18), (1, 4, 22, 15),  (0, 6, 23, 13)),
     'D': ((20, 21, 23, 22), (10, 14, 18, 6), (11, 15, 19, 7)),
 }
-from cor import cria_cor, cores_iguais, cor_para_str, cor_para_int, eh_cor
+from cor import cria_cor, cores_iguais, cor_para_str, eh_cor
 from movimento import obtem_mov_face, obtem_mov_sentido, str_para_movimento
 def cria_cubo():
     """
@@ -92,20 +92,19 @@ def cubos_iguais(c1,c2):
     
     cubos_iguais: universal x universal -> booleano
     """
-    return eh_cubo(c1) and eh_cubo(c2) and c1 == c2
+    return eh_cubo(c1) and eh_cubo(c2) and all(cores_iguais(a,b) for a,b in zip(c1,c2))
 
 
 def numero_faces_resolvidas(cubo):
     """
     Recebe um cubo e devolve o número de faces com uma única cor.
-    
+
     numero_faces_resolvidas: cubo -> int
     """
     f_resolvidas = 0
     for face in FACES:
-        cores_face = obtem_cor_face(cubo,face)
-        if cores_face.count(cores_face[0]) == N_DE_AUTOCOLANTES_POR_FACE:
-            f_resolvidas += 1
+        cores = obtem_cor_face(cubo, face)
+        f_resolvidas +=  all(cores_iguais(cores[i],cores[i+1]) for i in range(N_DE_AUTOCOLANTES_POR_FACE-1))#somar um booleano que o python lê como 0 ou 1
     return f_resolvidas
 
 
@@ -188,4 +187,3 @@ def baralha_cubo(cubo,n,semente):
         n -= 1
     aplica_sequencia(cubo, movimentos)
     return movimentos
-
