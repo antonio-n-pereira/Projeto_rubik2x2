@@ -1,3 +1,6 @@
+from cor import cria_cor, cores_iguais, cor_para_str, eh_cor
+from movimento import obtem_mov_face, obtem_mov_sentido, str_para_movimento
+
 DIGITOS = ('1', '2', '3', '4', '5', '6')
 FACES = ('U', 'L', 'F', 'R', 'B', 'D')  # tuplo com as seis faces do cubo
 MOVIMENTOS_SENTIDO_INVERSO = ("U'", "L'", "F'", "R'", "B'", "D'") 
@@ -13,8 +16,8 @@ CICLOS_MOVIMENTOS = {  # este dicionário tem três tuplos que são as posiçõe
     'B': ((16, 17, 19, 18), (1, 4, 22, 15),  (0, 6, 23, 13)),
     'D': ((20, 21, 23, 22), (10, 14, 18, 6), (11, 15, 19, 7)),
 }
-from cor import cria_cor, cores_iguais, cor_para_str, eh_cor
-from movimento import obtem_mov_face, obtem_mov_sentido, str_para_movimento
+
+
 def cria_cubo():
     """
     Devolve um cubo resolvido.
@@ -131,9 +134,9 @@ def linha_cubo(cubo,indices):  # função auxiliar para cubo_para_str
 
 def cubo_para_str(cubo):
     """
-    Recebe um cubo e devolve a rede do cubo:
+    Recebe um cubo e devolve a rede do cubo.
     
-    cubo_para_str: cubo -> booleano
+    cubo_para_str: cubo -> str
     """
     rede = " " * 6 + linha_cubo(cubo,INDICES_REDE["U1"])+ "\n" \
         +  " " * 6 + linha_cubo(cubo,INDICES_REDE["U2"])+ "\n"\
@@ -154,9 +157,9 @@ def roda_cubo(cubo, mov):
     for ciclo in CICLOS_MOVIMENTOS[obtem_mov_face(mov)]:
         if not sentido:
             ciclo = ciclo[::-1]  # sentido anti-horário = ciclo percorrido ao contrário
-        posições_antigas = [cubo[i] for i in ciclo]
+        posiçoes_antigas = [cubo[i] for i in ciclo]
         for k in range(N_DE_AUTOCOLANTES_POR_FACE):
-            cubo[ciclo[(k + 1) % 4]] = posições_antigas[k]  # % 4 faz com que se k = 3 -> ciclo[0], assim a ultima posição vai para a primeira
+            cubo[ciclo[(k + 1) % N_DE_AUTOCOLANTES_POR_FACE]] = posiçoes_antigas[k]  # % 4 faz com que se k = 3 -> ciclo[0], assim a ultima posição vai para a primeira
     return cubo
 
 
