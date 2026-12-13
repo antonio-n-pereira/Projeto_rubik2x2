@@ -137,3 +137,74 @@ def otimo(cubo):
             if par is not None:
                 return junta_caminhos(par[1], par[0])
     return None
+
+
+def resolve_cubo(cubo,estrategia):
+    """
+    Recebe um cubo e a estratégia de resolução e devolve uma sequência de movimentos que resolve o cubo. Devolve None se não encontrar solução.
+    
+    resolve_cubo: cubo x str -> tuplo
+    Gera ValueError se os argumentos forem inválidos.
+    """
+    if not eh_cubo(cubo) or estrategia not in ('guloso', 'otimo'):
+        raise ValueError('resolve_cubo: argumentos invalidos')
+    if estrategia == 'otimo':
+        solução = otimo(cubo)
+        return str_para_sequencia(solução)
+    else:
+        solução = guloso(cubo)
+    if solução is None:
+        return None
+    return str_para_sequencia(solução)
+
+
+def escolhe_movimento_manual(cubo=None):
+    """
+    Permite escolher o movimento a aplicar, devolvendo o movimento escolhido. Repete a mensagem até ser introduzido um movimento válido.
+
+    escolhe_movimento_manual: {} -> movimento
+    """
+    mov = input('Escolha um movimento:')
+    while mov not in MOVIMENTOS_STR:
+        mov = input('Escolha um movimento:')
+    return str_para_movimento(mov)
+
+
+def eh_baralhamento_valido(baralhamento):#função auxiliar para rubik()
+    """
+    Recebe um universal e devolve True se for um baralhamento válido.
+    
+    eh_baralhamento_valido: universal -> booliano
+    """
+    if type(baralhamento) != str:
+        return False
+    try:
+        str_para_sequencia(baralhamento)
+        return True
+    except ValueError:
+        return False
+
+    
+def rubik(baralhamento,modo,estrategia):
+    """
+
+
+    
+    """
+    if not eh_baralhamento_valido(baralhamento) or modo not in ('manual','auto') or estrategia not in ('otimo','guloso'):
+        raise ValueError('rubik: argumentos invalidos')
+    print('Bem-vindo ao RUBIK 2x2.')
+    cubo = aplica_sequencia(cria_cubo(),str_para_sequencia(baralhamento))
+    if modo == 'auto':
+        print(f'Resolucao automatica ({estrategia}).')
+        print(cubo_para_str(cubo))
+        solucao = resolve_cubo(cubo, estrategia)
+        if solucao is None:
+            print('Nao foi encontrada solucao.')
+            return -1
+        for (i,mov) in zip(range(len(solucao)),solucao):
+            cubo = roda_cubo(cubo,mov)
+            print(f'Movimento {i+1}: {movimento_para_str(mov)}')
+            print(cubo_para_str(cubo))
+        print(f'RESOLVIDO em {len(solucao)} movimentos.')
+        return len(solucao)
