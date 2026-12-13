@@ -1,6 +1,8 @@
-from cor import *
-from cubo import *
-from movimento import *
+from cor import cores_iguais
+from movimento import (movimento_para_str, str_para_movimento, str_para_sequencia,
+                       sequencia_para_str, sequencia_inversa)
+from cubo import (cria_cubo, cria_copia_cubo, obtem_cor_face, roda_cubo, eh_cubo,
+                  cubo_para_str, aplica_sequencia, esta_resolvido)
 
 MOVIMENTOS_STR = ('U', 'L', 'F', 'R', 'B', 'D', "U'", "L'", "F'", "R'", "B'", "D'") 
 CUBO_RESOLVIDO = cria_cubo()  # não posso em situação nenhuma usar roda cubo neste cubo porque altera a constante
@@ -149,13 +151,12 @@ def resolve_cubo(cubo,estrategia):
     if not eh_cubo(cubo) or estrategia not in ('guloso', 'otimo'):
         raise ValueError('resolve_cubo: argumentos invalidos')
     if estrategia == 'otimo':
-        solução = otimo(cubo)
-        return str_para_sequencia(solução)
+        solucao = otimo(cubo)
     else:
-        solução = guloso(cubo)
-    if solução is None:
+        solucao = guloso(cubo)
+    if solucao is None:
         return None
-    return str_para_sequencia(solução)
+    return str_para_sequencia(solucao)
 
 
 def escolhe_movimento_manual(cubo=None):
