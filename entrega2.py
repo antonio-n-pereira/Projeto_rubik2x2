@@ -185,26 +185,70 @@ def eh_baralhamento_valido(baralhamento):#função auxiliar para rubik()
         return False
 
     
-def rubik(baralhamento,modo,estrategia):
+def mostra_movimento(i, mov, cubo):
     """
+    Recebe o número de ordem de um movimento, o movimento e o cubo depois de oaplicar, e mostra o movimento seguido da rede do cubo.
+
+    mostra_movimento: int x movimento x cubo -> {}
+    """
+    print(f'Movimento {i}: {movimento_para_str(mov)}')
+    print(cubo_para_str(cubo))
 
 
-    
+def resolve_auto(cubo, estrategia):
     """
-    if not eh_baralhamento_valido(baralhamento) or modo not in ('manual','auto') or estrategia not in ('otimo','guloso'):
+    Recebe um cubo e uma estratégia, resolve o cubo automaticamente mostrando cada passo, e devolve o número de movimentos usados.
+
+    resolve_auto: cubo x str -> int
+    Devolve -1 se a estratégia não encontrar solução.
+    """
+    print(f'Resolucao automatica ({estrategia}).')
+    print(cubo_para_str(cubo))
+    solucao = resolve_cubo(cubo, estrategia)
+    if solucao is None:
+        print('Nao foi encontrada solucao.')
+        return -1
+    for i, mov in enumerate(solucao, 1):
+        cubo = roda_cubo(cubo, mov)
+        mostra_movimento(i, mov, cubo)
+    print(f'RESOLVIDO em {len(solucao)} movimentos.')
+    return len(solucao)
+
+
+def resolve_manual(cubo):
+    """
+    Recebe um cubo e pede movimentos ao utilizador, mostrando cada passo, até o cubo estar resolvido. Devolve o número de movimentos usados.
+
+    resolve_manual: cubo -> int
+    """
+    print('Resolucao manual.')
+    print(cubo_para_str(cubo))
+    n_movimentos = 0
+    while not esta_resolvido(cubo):
+        mov = escolhe_movimento_manual(cubo)
+        cubo = roda_cubo(cubo, mov)
+        n_movimentos += 1
+        mostra_movimento(n_movimentos, mov, cubo)
+    print(f'RESOLVIDO em {n_movimentos} movimentos.')
+    return n_movimentos
+
+
+def rubik(baralhamento, modo, estrategia):
+    """
+    Recebe a representação externa de um baralhamento, o modo de jogo ('manual'ou 'auto')
+    e a estratégia ('guloso' ou 'otimo'). Parte do cubo resolvido,
+    aplica o baralhamento e resolve-o no modo escolhido. Devolve o número de
+    movimentos usados para resolver.
+
+    rubik: str x str x str -> int
+    Devolve -1 se, no modo 'auto', a estratégia não encontrar solução.
+    Gera ValueError se os argumentos forem inválidos.
+    """
+    if not eh_baralhamento_valido(baralhamento) or modo not in ('manual', 'auto') \
+            or estrategia not in ('guloso', 'otimo'):
         raise ValueError('rubik: argumentos invalidos')
     print('Bem-vindo ao RUBIK 2x2.')
-    cubo = aplica_sequencia(cria_cubo(),str_para_sequencia(baralhamento))
+    cubo = aplica_sequencia(cria_cubo(), str_para_sequencia(baralhamento))
     if modo == 'auto':
-        print(f'Resolucao automatica ({estrategia}).')
-        print(cubo_para_str(cubo))
-        solucao = resolve_cubo(cubo, estrategia)
-        if solucao is None:
-            print('Nao foi encontrada solucao.')
-            return -1
-        for (i,mov) in zip(range(len(solucao)),solucao):
-            cubo = roda_cubo(cubo,mov)
-            print(f'Movimento {i+1}: {movimento_para_str(mov)}')
-            print(cubo_para_str(cubo))
-        print(f'RESOLVIDO em {len(solucao)} movimentos.')
-        return len(solucao)
+        return resolve_auto(cubo, estrategia)
+    return resolve_manual(cubo)
