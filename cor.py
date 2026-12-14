@@ -2,6 +2,8 @@
 DIGITOS = ('1', '2', '3', '4', '5', '6')
 
 
+# ---------- Construtor ----------
+
 def cria_cor(d):
     """
     Recebe um caracter de 1 a 6 e devolve a cor correspondente.
@@ -11,8 +13,10 @@ def cria_cor(d):
     """
     if type(d) != str or d not in DIGITOS:
         raise ValueError('cria_cor: argumentos invalidos')
-    return ('cor',d)  # cor representada por um tuplo 
+    return ('cor',d)  # cor representada por um tuplo
 
+
+# ---------- Reconhecedor ----------
 
 def eh_cor(c):
     """
@@ -23,6 +27,8 @@ def eh_cor(c):
     return type(c) == tuple and len(c) == 2 and c[0] == 'cor' and type(c[1]) == str and c[1] in DIGITOS
 
 
+# ---------- Teste ----------
+
 def cores_iguais(c1,c2):
     """
     Recebe dois universais e devolve True se forem cores iguais.
@@ -32,6 +38,8 @@ def cores_iguais(c1,c2):
     return eh_cor(c1) and eh_cor(c2) and c1[1] == c2[1]
 
 
+# ---------- Transformadores ----------
+
 def cor_para_str(c):
     """
     Recebe uma cor e devolve o dígito correspondente em string.
@@ -40,7 +48,7 @@ def cor_para_str(c):
     """
     return c[1]
 
-    
+
 def str_para_cor(s):
     """
     Recebe um caracter de 1 a 6 e devolve a cor correspondente.

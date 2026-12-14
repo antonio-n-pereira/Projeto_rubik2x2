@@ -18,6 +18,8 @@ CICLOS_MOVIMENTOS = {  # este dicionário tem três tuplos que são as posiçõe
 }
 
 
+# ---------- Construtores ----------
+
 def cria_cubo():
     """
     Devolve um cubo resolvido.
@@ -58,6 +60,8 @@ def cria_copia_cubo(cubo):
     return copia_cubo
 
 
+# ---------- Seletor ----------
+
 def obtem_cor_face(cubo, s):
     """
     Recebe um cubo e uma face e devolve as cores dessa face.
@@ -71,6 +75,26 @@ def obtem_cor_face(cubo, s):
     return tuple(cubo[f:f + N_DE_AUTOCOLANTES_POR_FACE])
 
 
+# ---------- Modificador ----------
+
+def roda_cubo(cubo, mov):
+    """
+    Recebe um cubo e um movimento, aplica esse movimento e devolve o cubo resultante.
+
+    roda_cubo: cubo x movimento -> cubo
+    """
+    sentido = obtem_mov_sentido(mov)
+    for ciclo in CICLOS_MOVIMENTOS[obtem_mov_face(mov)]:
+        if not sentido:
+            ciclo = ciclo[::-1]  # sentido anti-horário = ciclo percorrido ao contrário
+        posiçoes_antigas = [cubo[i] for i in ciclo]
+        for k in range(N_DE_AUTOCOLANTES_POR_FACE):
+            cubo[ciclo[(k + 1) % N_DE_AUTOCOLANTES_POR_FACE]] = posiçoes_antigas[k]  # % 4 faz com que se k = 3 -> ciclo[0], assim a ultima posição vai para a primeira
+    return cubo
+
+
+# ---------- Reconhecedor ----------
+
 def eh_cubo(arg):
     """
     Devolve True se o argumento for um cubo
@@ -79,15 +103,8 @@ def eh_cubo(arg):
     """
     return type(arg) == list and len(arg) == N_DE_AUTOCOLANTES and all(eh_cor(c) for c in arg)
 
-def eh_cubo_valido(cubo):
-    """
-    Recebe um cubo e devolve True se cada cor aparece exatamente 4 vezes.
 
-    eh_cubo_valido: cubo -> booleano
-    """
-    cores = [cor_para_str(c) for f in FACES for c in obtem_cor_face(cubo, f)]
-    return all(cores.count(d) == N_DE_AUTOCOLANTES_POR_FACE for d in DIGITOS)
-
+# ---------- Teste ----------
 
 def cubos_iguais(c1,c2):
     """
@@ -98,27 +115,7 @@ def cubos_iguais(c1,c2):
     return eh_cubo(c1) and eh_cubo(c2) and all(cores_iguais(a,b) for a,b in zip(c1,c2))
 
 
-def numero_faces_resolvidas(cubo):
-    """
-    Recebe um cubo e devolve o número de faces com uma única cor.
-
-    numero_faces_resolvidas: cubo -> int
-    """
-    f_resolvidas = 0
-    for face in FACES:
-        cores = obtem_cor_face(cubo, face)
-        f_resolvidas +=  all(cores_iguais(cores[i],cores[i+1]) for i in range(N_DE_AUTOCOLANTES_POR_FACE-1))#somar um booleano que o python lê como 0 ou 1
-    return f_resolvidas
-
-
-def esta_resolvido(cubo):
-    """
-    Recebe um cubo e devolve True se ele está resolvido.
-
-    esta_resolvido: cubo -> booleano
-    """
-    return numero_faces_resolvidas(cubo) == len(FACES)
-
+# ---------- Transformador (linha_cubo é uma auxiliar interna de cubo_para_str) ----------
 
 def linha_cubo(cubo,indices):  # função auxiliar para cubo_para_str
     """
@@ -147,20 +144,16 @@ def cubo_para_str(cubo):
     return rede
 
 
-def roda_cubo(cubo, mov):
-    """
-    Recebe um cubo e um movimento, aplica esse movimento e devolve o cubo resultante.
+# ---------- Funções de alto nível (usam apenas as operações básicas dos TADs) ----------
 
-    roda_cubo: cubo x movimento -> cubo
+def eh_cubo_valido(cubo):
     """
-    sentido = obtem_mov_sentido(mov)
-    for ciclo in CICLOS_MOVIMENTOS[obtem_mov_face(mov)]:
-        if not sentido:
-            ciclo = ciclo[::-1]  # sentido anti-horário = ciclo percorrido ao contrário
-        posiçoes_antigas = [cubo[i] for i in ciclo]
-        for k in range(N_DE_AUTOCOLANTES_POR_FACE):
-            cubo[ciclo[(k + 1) % N_DE_AUTOCOLANTES_POR_FACE]] = posiçoes_antigas[k]  # % 4 faz com que se k = 3 -> ciclo[0], assim a ultima posição vai para a primeira
-    return cubo
+    Recebe um cubo e devolve True se cada cor aparece exatamente 4 vezes.
+
+    eh_cubo_valido: cubo -> booleano
+    """
+    cores = [cor_para_str(c) for f in FACES for c in obtem_cor_face(cubo, f)]
+    return all(cores.count(d) == N_DE_AUTOCOLANTES_POR_FACE for d in DIGITOS)
 
 
 def aplica_sequencia(cubo,seq):
@@ -172,6 +165,28 @@ def aplica_sequencia(cubo,seq):
     for mov in seq:
         cubo = roda_cubo(cubo,mov)
     return cubo
+
+
+def numero_faces_resolvidas(cubo):
+    """
+    Recebe um cubo e devolve o número de faces com uma única cor.
+
+    numero_faces_resolvidas: cubo -> int
+    """
+    f_resolvidas = 0
+    for face in FACES:
+        cores = obtem_cor_face(cubo, face)
+        f_resolvidas +=  all(cores_iguais(cores[i],cores[i+1]) for i in range(N_DE_AUTOCOLANTES_POR_FACE-1))#somar um booleano que o python lê como 0 ou 1
+    return f_resolvidas
+
+
+def esta_resolvido(cubo):
+    """
+    Recebe um cubo e devolve True se ele está resolvido.
+
+    esta_resolvido: cubo -> booleano
+    """
+    return numero_faces_resolvidas(cubo) == len(FACES)
 
 
 def baralha_cubo(cubo,n,semente):

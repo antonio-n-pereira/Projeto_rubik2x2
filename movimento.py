@@ -1,5 +1,8 @@
 FACES = ('U', 'L', 'F', 'R', 'B', 'D')  # tuplo com as seis faces do cubo
-MOVIMENTOS_SENTIDO_INVERSO = ("U'", "L'", "F'", "R'", "B'", "D'") 
+MOVIMENTOS_SENTIDO_INVERSO = ("U'", "L'", "F'", "R'", "B'", "D'")
+
+
+# ---------- Construtor ----------
 
 def cria_movimento(f,s):
     """
@@ -13,15 +16,7 @@ def cria_movimento(f,s):
     return ('mov',f,s)
 
 
-def eh_movimento(m):
-    """
-    Recebe um universal e devolve True se o argumento for um movimento.
-
-    eh_movimento: universal -> booleano
-    """
-    return type(m) == tuple and len(m) == 3 and m[0] == 'mov' and type(m[1]) == str and m[1] in FACES and type(m[2]) == bool
-
-
+# ---------- Seletores ----------
 
 def obtem_mov_face(m):
     """
@@ -41,6 +36,19 @@ def obtem_mov_sentido(m):
     return m[2]
 
 
+# ---------- Reconhecedor ----------
+
+def eh_movimento(m):
+    """
+    Recebe um universal e devolve True se o argumento for um movimento.
+
+    eh_movimento: universal -> booleano
+    """
+    return type(m) == tuple and len(m) == 3 and m[0] == 'mov' and type(m[1]) == str and m[1] in FACES and type(m[2]) == bool
+
+
+# ---------- Teste ----------
+
 def movimentos_iguais(m1,m2):
     """
     Recebe dois movimentos e devolve True se forem iguais
@@ -49,6 +57,8 @@ def movimentos_iguais(m1,m2):
     """
     return eh_movimento(m1) and eh_movimento(m2) and m1 == m2
 
+
+# ---------- Transformadores ----------
 
 def movimento_para_str(m):
     """
@@ -77,13 +87,15 @@ def str_para_movimento(s):
         return cria_movimento(s[0],False)
 
 
+# ---------- Funções de alto nível (usam apenas as operações básicas do TAD) ----------
+
 def movimento_inverso(m):
     """
     Recebe um movimento e devolve o movimento no sentido inverso.
 
     movimento_inverso: movimento -> movimento
     """
-    return cria_movimento(obtem_mov_face(m),not obtem_mov_sentido(m)) 
+    return cria_movimento(obtem_mov_face(m),not obtem_mov_sentido(m))
 
 
 def str_para_sequencia(s):
@@ -142,5 +154,4 @@ def simplifica_sequencia(seq):  # O caso "UUUU" funciona porque a função trans
             t += (m,) 
             if len(t) >= 3 and movimentos_iguais(t[-1], t[-2]) and movimentos_iguais(t[-2], t[-3]):
                             t = t[:-3] + (movimento_inverso(t[-1]),) 
-    return t
-
+    return 

@@ -93,7 +93,7 @@ def expande_fronteira(fronteira,visitados):
 
 def encontro(fronteira, visitados):
     """
-    Recebe uma fronteira(lista de pares (cubo,caminho)) e os estados visitados e devolve os movimentos 
+    Recebe uma fronteira(lista de pares (cubo,caminho)) e os estados visitados e devolve os movimentos.ß
 
     encontro: lista x dicionário -> tuplo
     """
