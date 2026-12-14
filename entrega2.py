@@ -5,7 +5,7 @@ from cubo import (cria_cubo, cria_copia_cubo, obtem_cor_face, roda_cubo, eh_cubo
                   cubo_para_str, aplica_sequencia, esta_resolvido)
 
 MOVIMENTOS_STR = ('U', 'L', 'F', 'R', 'B', 'D', "U'", "L'", "F'", "R'", "B'", "D'") 
-CUBO_RESOLVIDO = cria_cubo()  # não posso em situação nenhuma usar roda cubo neste cubo porque altera a constante
+CUBO_RESOLVIDO = cria_cubo()  # não usar roda_cubo neste cubo porque altera a constante
 FACES = ('U', 'L', 'F', 'R', 'B', 'D')  # tuplo com as seis faces do cubo
 LARGURA_DO_FEIXE = 200
 LIMITE_DE_ESTADOS = 2000000 
